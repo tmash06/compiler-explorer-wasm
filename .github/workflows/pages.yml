@@ -1,0 +1,53 @@
+name: Publish latest release to Pages
+
+on:
+  workflow_run:
+    workflows: ["Single HTML release"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.event == 'release' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      # Resolve Latest inside the concurrency group, even on reruns of older releases.
+      # Do not check out or execute code from the triggering workflow.
+      - name: Download and verify the published HTML
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > latest.json
+          jq -r '.tag_name' latest.json
+          asset=$(jq -er '.assets[] | select(.name == "Compiler-Explorer-Local.html" and .state == "uploaded") | .id' latest.json)
+          digest=$(jq -er --arg id "$asset" '.assets[] | select(.id == ($id | tonumber)) | .digest' latest.json)
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          mkdir site
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/$asset" -H 'Accept: application/octet-stream' > site/index.html
+          echo "${digest#sha256:}  site/index.html" | sha256sum -c -
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

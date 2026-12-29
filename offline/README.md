@@ -68,3 +68,9 @@ The component inventory may omit dependencies linked statically into WebAssembly
 To test packaging on GitHub, select **Actions → Single HTML release → Run workflow**. Download the `release` artifact from the completed run. Manual runs leave tags and releases untouched.
 
 To distribute a build, publish a GitHub release for the desired tag. The [release workflow](../.github/workflows/release.yml) builds the tagged source, runs the offline tests, verifies the checksums, and uploads the files. Saving a draft or pushing a tag alone does not trigger publication. Rerunning the release job replaces assets with matching names.
+
+## GitHub Pages
+
+After a successful release run, [Publish latest release to Pages](../.github/workflows/pages.yml) downloads the HTML from GitHub's latest stable release, checks its SHA-256 against the asset digest, and deploys it as `index.html`. Older releases and prereleases cannot replace the site unless they become Latest. The site uses the published file without rebuilding it.
+
+To refresh the site manually, run **Actions → Publish latest release to Pages → Run workflow** on `main`. Set **Settings → Pages → Source** to **GitHub Actions** and allow deployments from `main` in the `github-pages` environment.
