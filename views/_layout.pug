@@ -1,7 +1,11 @@
 doctype html
 html(lang="en")
   head
-    base(href=httpRoot)
+    if offline
+      meta(charset="utf-8")
+      meta(http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; connect-src 'self' blob: data:; object-src 'none'; form-action 'none'")
+    else
+      base(href=httpRoot)
 
     block meta
         include meta.pug
@@ -20,19 +24,23 @@ html(lang="en")
       | })();
 
     block styles
-        link(href=require("vendor.css") rel="stylesheet")
-        link(href=require("monaco.css") rel="stylesheet")
-        link(href=require("main.css") rel="stylesheet")
+        if offline
+          style!= offline.styles
+        else
+          link(href=require("vendor.css") rel="stylesheet")
+          link(href=require("monaco.css") rel="stylesheet")
+          link(href=require("main.css") rel="stylesheet")
 
     //- partially apply theme as soon as possible to minimize the page load flashbang duration when using dark theme
     script
       | (function () {
-      |   var themeStylesheets = {
-      |     'default': !{JSON.stringify(require("theme-default.css"))},
-      |     'dark': !{JSON.stringify(require("theme-dark.css"))},
-      |     'one-dark': !{JSON.stringify(require("theme-one-dark.css"))},
-      |     'pink': !{JSON.stringify(require("theme-pink.css"))}
-      |   };
+      unless offline
+        |   var themeStylesheets = {
+        |     'default': !{JSON.stringify(require("theme-default.css"))},
+        |     'dark': !{JSON.stringify(require("theme-dark.css"))},
+        |     'one-dark': !{JSON.stringify(require("theme-one-dark.css"))},
+        |     'pink': !{JSON.stringify(require("theme-pink.css"))}
+        |   };
       |   var theme;
       |   try {
       |     var settings = window.localStorage.getItem("!{localStoragePrefix}settings") || '{}';
@@ -58,11 +66,13 @@ html(lang="en")
       |     theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
       |   }
       |   document.documentElement.setAttribute('data-theme', theme);
-      |   if (themeStylesheets[theme]) {
-      |     document.write('<link rel="stylesheet" href="' + themeStylesheets[theme] + '" data-ce-theme="' + theme + '">');
-      |   }
+      unless offline
+        |   if (themeStylesheets[theme]) {
+        |     document.write('<link rel="stylesheet" href="' + themeStylesheets[theme] + '" data-ce-theme="' + theme + '">');
+        |   }
       | })();
-    link(href=require("themes-all.css") rel="stylesheet" media="print" fetchpriority="low" data-ce-theme="all")
+    unless offline
+      link(href=require("themes-all.css") rel="stylesheet" media="print" fetchpriority="low" data-ce-theme="all")
 
   body(class=extraBodyClass)
     block content
@@ -82,14 +92,18 @@ html(lang="en")
 
     block scripts
         div#config(extraOptions=encodeURIComponent(compilerExplorerOptions), httpRoot=httpRoot, staticRoot=staticRoot, optionsHash=optionsHash)
-        script
-          | window.MonacoEnvironment = {
-          |   getWorkerUrl: function (_moduleId, label) {
-          |     if (label === 'typescript' || label === 'javascript') return !{JSON.stringify(require("ts.worker.js"))};
-          |     return !{JSON.stringify(require("editor.worker.js"))};
-          |   }
-          | };
-        script(src=require("runtime.js"))
-        script(src=require("monaco.js"))
-        script(src=require("vendor.js"))
-        script(src=require("main.js"))
+        if offline
+          each scriptBody in (offline.scripts)
+            script!= scriptBody
+        else
+          script
+            | window.MonacoEnvironment = {
+            |   getWorkerUrl: function (_moduleId, label) {
+            |     if (label === 'typescript' || label === 'javascript') return !{JSON.stringify(require("ts.worker.js"))};
+            |     return !{JSON.stringify(require("editor.worker.js"))};
+            |   }
+            | };
+          script(src=require("runtime.js"))
+          script(src=require("monaco.js"))
+          script(src=require("vendor.js"))
+          script(src=require("main.js"))

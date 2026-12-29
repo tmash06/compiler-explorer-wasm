@@ -1,0 +1,171 @@
+.lab-btn {
+    font-size: 13px;
+    padding: 4px 9px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: inherit;
+    white-space: nowrap;
+    font-weight: 500;
+}
+.lab-btn:hover,
+.lab-btn:focus-visible {
+    background: #16836618;
+    color: #12805c;
+    border-color: #16836650;
+}
+#local-lab {
+    --fg: #172944;
+    --bg: #fff;
+    --muted: #586a80;
+    --sheet: #f4f7fa;
+    --line: #d7e0e9;
+    --accent: #087659;
+    color: var(--fg);
+    background: var(--bg);
+    border: none;
+    border-radius: 14px;
+    padding: 0;
+    width: min(820px, 95vw);
+    max-width: 96vw;
+    max-height: 92vh;
+    box-shadow: 0 22px 90px #08182c42;
+    font:
+        14px / 1.55 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+#local-lab::backdrop {
+    background: #0c1e3480;
+}
+#local-lab header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 22px;
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+#local-lab h2 {
+    font-size: 19px;
+    font-weight: 650;
+    margin: 0;
+    color: inherit;
+}
+#local-lab h3 {
+    font-size: 14px;
+    font-weight: 650;
+    color: inherit;
+    margin: 16px 0 7px;
+}
+#local-lab main {
+    padding: 18px 22px;
+}
+#local-lab p {
+    margin: 8px 0 12px;
+}
+#local-lab .muted,
+#local-lab small {
+    font-size: 13px;
+    color: var(--muted);
+}
+#local-lab button,
+#local-lab input,
+#local-lab select,
+#local-lab textarea {
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--bg);
+    padding: 7px 10px;
+    min-width: 0;
+    font: inherit;
+    line-height: 1.4;
+}
+#local-lab button:hover,
+#local-lab button:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--sheet);
+}
+#local-lab button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+#local-lab .primary {
+    color: white;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+#local-lab [data-close] {
+    margin-left: auto;
+    font-size: 21px;
+    line-height: 1.1;
+    border: none;
+}
+#local-lab .bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 5px 0 10px;
+}
+#local-lab .bar select {
+    max-width: 100%;
+    flex: 1;
+    min-width: 120px;
+}
+#local-lab .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+}
+#local-lab .grid label {
+    display: grid;
+    gap: 5px;
+}
+#local-lab pre,
+#local-lab textarea,
+#local-lab code,
+#local-lab .mono {
+    font:
+        13px / 1.55 ui-monospace,
+        Menlo,
+        monospace;
+    color: var(--fg);
+}
+#local-lab textarea,
+#local-lab pre {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px;
+    border-radius: 7px;
+    background: var(--sheet);
+    margin: 6px 0 12px;
+    resize: vertical;
+}
+#local-lab pre {
+    overflow: auto;
+    white-space: pre;
+    margin: 0;
+    resize: none;
+}
+#local-lab .err {
+    white-space: pre-wrap;
+    color: #b13535;
+    overflow-wrap: anywhere;
+}
+#local-lab .sample {
+    white-space: pre-wrap;
+    max-height: 34vh;
+}
+@media (max-width: 860px) {
+    #local-state {
+        display: none;
+    }
+}

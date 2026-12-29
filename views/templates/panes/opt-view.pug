@@ -19,7 +19,7 @@ mixin optionButton(bind, isActive, text, title)
         span.hideable Filters
       .dropdown-menu
         +optionButton("filter-missed", true, "Show missed opt-remarks", "Show missed optimizations")
-        +optionButton("filter-passed", false, "Show passed opt-remarks", "Show passed optimizations")
+        +optionButton("filter-passed", !!offline, "Show passed opt-remarks", "Show passed optimizations")
         +optionButton("filter-analysis", false, "Show analysis opt-remarks", "Show analysis opt-remarks")
   div.opt-view-body
     .monaco-placeholder

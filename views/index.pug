@@ -69,6 +69,14 @@ block prepend content
             button.btn-close(type="button" aria-label="Close")
 
         ul.navbar-nav.ms-auto.mb-2.mb-md-0
+          if offline
+            li
+              button.lab-btn#local-templates Templates
+            li
+              button.lab-btn#local-share Share URL
+            li#local-state(role="status") Local Clang
+            li
+              button.btn.btn-light(onclick="document.getElementById('about-local').showModal()") Help
           if showSponsors
             li.nav-item.btn.btn-outline-info#ces
               span#ces-banner-text Sponsors
@@ -111,6 +119,8 @@ block prepend content
 
 block append footer
   include popups/_all
+  if offline
+    include offline-help.html
   #real-dark
   #true-dark
     .content Try the real dark theme 🔦

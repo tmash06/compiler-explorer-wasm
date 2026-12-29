@@ -1,0 +1,14 @@
+<dialog id="about-local">
+  <form method="dialog"><button type="submit" class="btn-close float-end" aria-label="Close"></button></form>
+  <h4>Compiler Explorer · Local Clang</h4>
+  <p>Edit the C++ source on the left. Clang 23.1 generates assembly in your browser. Matching colors connect source lines to instructions. Check <b>Output</b> at the bottom of each pane for compiler errors.</p>
+  <p>Select <b>ARM64</b> or <b>x86-64</b> at the top of each pane. To compare optimization levels, select the same target in both panes and use <code>-O0</code> in one and <code>-O3</code> in the other. Edit the compiler options field to change the CPU, language standard, optimization level, or individual compiler options.</p>
+  <p>Use <b>Add new...</b> to open LLVM IR, AST, Preprocessor, Opt Remarks, or Stack Usage. These analyses run on demand. The AST focuses on declarations in your file. Optimization remarks include entries with a line number in that file.</p>
+  <p>Use <b>Output...</b> to toggle name demangling or Intel syntax on x86-64. Under <b>Filter...</b>, Library functions hides functions whose source locations all point to headers. Turn off filters to inspect the full assembly.</p>
+  <p>Use <b>Overrides</b> for the CPU and C++ standard. The dropdown next to compiler options offers common arguments and a detailed flags editor.</p>
+  <p>Under <b>Add new...</b>, open <b>Control Flow Graph</b> or <b>Opt Pipeline</b>. Right-click an instruction for <b>View assembly documentation</b>. Click the compilation time to see the timing chart.</p>
+  <p>Choose <b>Add tool... → llvm-mca</b> and enter <code>-iterations=10 -timeline</code> in <b>Arguments</b>. This estimates performance for the full assembly without following branches or calls. Only a subset of arguments is available offline.</p>
+  <p>Use <b>Templates</b> to try examples. <b>Share URL</b> captures the current source, flags, and layout. Create a new fragment after making changes. Restored sessions open in a new tab and leave your saved layout intact.</p>
+  <p>This edition targets Linux with musl and libc++. It supports one C++ file. Linking, program execution, external libraries, remote headers, and online services are unavailable. An include with an HTTP or HTTPS URL is never downloaded. Your browser may save your edits locally.</p>
+  <details><summary>Licenses and sources</summary><pre id="licenses"></pre></details>
+</dialog>

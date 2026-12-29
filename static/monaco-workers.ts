@@ -98,7 +98,9 @@ async function retryWorker(firstAttempt: Promise<Attempt>, url: string, label: s
 export function loadMonacoWorkersWithRetry(environment = globalThis.MonacoEnvironment) {
     const getWorkerUrl = environment?.getWorkerUrl;
     if (!environment || !getWorkerUrl) return;
+    if (window.editorURL) environment.getWorkerUrl = () => window.editorURL!;
     environment.getWorker = (moduleId, label) => {
+        if (window.editorURL) return Promise.resolve(new Worker(window.editorURL, {name: label}));
         const url = new URL(getWorkerUrl.call(environment, moduleId, label), document.baseURI).href;
         return retryWorker(startWorker(url, label), url, label);
     };

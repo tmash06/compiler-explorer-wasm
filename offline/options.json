@@ -1,0 +1,46 @@
+{
+  "sharingEnabled": false,
+  "urlShortenService": "default",
+  "supportsExecute": false,
+  "supportsLibraryCodeFilter": true,
+  "sentryDsn": "",
+  "sentryEnvironment": "",
+  "release": "2a2ffce",
+  "gitReleaseCommit": "2a2ffce068b2a7bf47b29356b6a7f03993b7e801",
+  "cookieDomainRe": "godbolt\\.org|compiler-explorer\\.com|godbo\\.lt",
+  "cvCompilerCountMax": 15,
+  "defaultFontScale": 14,
+  "formatStyles": [
+    "Google",
+    "LLVM",
+    "Mozilla",
+    "Chromium",
+    "WebKit",
+    "Microsoft",
+    "GNU"
+  ],
+  "doCache": true,
+  "thirdPartyIntegrationEnabled": false,
+  "statusTrackingEnabled": false,
+  "compilerVersionsUrl": "",
+  "policies": {
+    "cookies": {
+      "enabled": false,
+      "key": "cookie_status"
+    },
+    "privacy": {
+      "enabled": false,
+      "key": "privacy_status"
+    }
+  },
+  "motdUrl": "",
+  "pageloadUrl": "",
+  "explainApiEndpoint": "",
+  "benchmarkWarning": "Benchmarks run one at a time on identical dedicated hosts, and are cut short after two minutes.",
+  "benchmarkPerfEvents": [
+    "cycles",
+    "cpu-clock"
+  ],
+  "embedded": false,
+  "mobileViewer": false
+}

@@ -22,6 +22,8 @@
 // ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 // POSSIBILITY OF SUCH DAMAGE.
 
+/// <reference path="../offline.d.ts" />
+
 export class FetchStatusError extends Error {
     constructor(
         message: string,
@@ -58,6 +60,7 @@ async function fetchJsonOnce<T>(url: string, cache: RequestCache): Promise<T> {
  * response actually received, since empty bodies and cached non-JSON responses have both been seen in the wild.
  */
 export async function fetchJson<T>(url: string): Promise<T> {
+    if (typeof window !== 'undefined' && window.localAPI && url.includes('api/')) return window.localAPI(url) as T;
     try {
         return await fetchJsonOnce<T>(url, 'default');
     } catch (e) {

@@ -2282,7 +2282,7 @@ export class Compiler extends MonacoPane<monaco.editor.IStandaloneCodeEditor, Co
             enable ||= !!this.openOutputViews.ir;
             enable ||= this.compiler.lang === 'llvm';
         }
-        this.filterDebugCallsButton.prop('disabled', !enable);
+        this.filterDebugCallsButton.prop('disabled', !window.localAPI && !enable);
     }
 
     hasCompilerLicenseInfo(): string | undefined {

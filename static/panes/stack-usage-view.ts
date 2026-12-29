@@ -127,7 +127,7 @@ export class StackUsage extends MonacoPane<monaco.editor.IStandaloneCodeEditor, 
         const resLines = [...srcAsSuLines];
         for (const [key, value] of Object.entries(groupedResults)) {
             const origLineNum = Number(key);
-            const curLineNum = resLines.findIndex(line => line.srcLine === origLineNum);
+            const curLineNum = resLines.findIndex(line => line.srcLine === origLineNum - (window.localAPI ? 1 : 0));
             const contents = value.map(rem => ({
                 text: rem.displayString,
                 srcLine: -1,

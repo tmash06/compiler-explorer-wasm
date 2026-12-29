@@ -48,9 +48,13 @@ const request = async <R>(uri: string, options?: RequestInit): Promise<TypedResp
 
 /** GET /api/asm/:arch/:instruction */
 export const getAssemblyDocumentation = async (options: AssemblyDocumentationRequest) =>
-    await request<AssemblyDocumentationResponse>(`/asm/${options.instructionSet}/${options.opcode}`, {
-        credentials: 'omit',
-    });
+    window.localAPI
+        ? (window.localAPI(
+              `api/asm/${options.instructionSet}/${options.opcode}`,
+          ) as TypedResponse<AssemblyDocumentationResponse>)
+        : await request<AssemblyDocumentationResponse>(`/asm/${options.instructionSet}/${options.opcode}`, {
+              credentials: 'omit',
+          });
 
 /** GET /api/qb/:id */
 export const getQuickBenchArchive = async (id: string) => await request<unknown>(`/qb/${encodeURIComponent(id)}`);

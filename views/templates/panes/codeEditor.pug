@@ -26,10 +26,10 @@ mixin newPaneButton(classId, text, title, label, icon)
     if thirdPartyIntegrationEnabled
       .btn-group.btn-group-sm(role="group" aria-label="External Sites")
         a.btn.btn-sm.btn-light.open-in-cppinsights(href="https://cppinsights.io/" target="_blank" title="Open in Cppinsights" aria-label="Open in Cppinsights")
-          img(height="16" width="16" src=staticRoot + "cppinsights.svg" alt="Cppinsights logo")
+          img(height="16" width="16" src=offline ? offline.image("cppinsights.svg") : staticRoot + "cppinsights.svg" alt="Cppinsights logo")
           span.hideable CppInsights
         a.btn.btn-sm.btn-light.open-in-abiexplorer(href="https://abiexplorer.org/" target="_blank" title="Open in ABI Explorer" aria-label="Open in ABI Explorer")
-          img(height="16" width="16" src=staticRoot + "abiexplorer.svg" alt="ABI Explorer logo")
+          img(height="16" width="16" src=offline ? offline.image("abiexplorer.svg") : staticRoot + "abiexplorer.svg" alt="ABI Explorer logo")
           span.hideable ABI Explorer
     .read-only-note.btn-group-sm(title="Another compiler's output: edit its source instead")
       span.fas.fa-lock

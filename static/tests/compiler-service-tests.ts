@@ -28,6 +28,23 @@ import {afterEach, describe, expect, it, vi} from 'vitest';
 import {CompilerService, describeRequestStatus, executionStatusWording} from '../compiler-service.js';
 import {options} from '../options.js';
 
+describe('Offline include handling', () => {
+    it('keeps URL includes as source text without downloading them', async () => {
+        const previous = window.localAPI;
+        const fetch = vi.spyOn(globalThis, 'fetch');
+        window.localAPI = () => [];
+        try {
+            const source = '#include "https://example.com/a.hpp"\n#embed "http://example.com/b.bin"';
+            const result = await new CompilerService({on: () => {}} as any).expandToFiles(source);
+            expect(result).toEqual({source, files: []});
+            expect(fetch).not.toHaveBeenCalled();
+        } finally {
+            window.localAPI = previous;
+            fetch.mockRestore();
+        }
+    });
+});
+
 describe('Describing how a request is getting on', () => {
     const benchmark = {host: 'a benchmark host', run: 'benchmark'};
 

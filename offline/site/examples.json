@@ -1,0 +1,32 @@
+[
+  [
+    "Conditional selection",
+    "Compare std::max and integer multiplication",
+    "#include <algorithm>\n\nint larger(int a, int b) {\n    return std::max(a, b);\n}\n\nint square(int x) {\n    return x * x;\n}"
+  ],
+  [
+    "Branches and loops",
+    "Explore branches and loops in the generated assembly",
+    "int score(const int* a, int n) {\n    int sum = 0;\n    for (int i = 0; i < n; ++i) {\n        if (a[i] == -1) break;\n        if (a[i] > 0) sum += a[i];\n    }\n    return sum;\n}"
+  ],
+  [
+    "Vectorization",
+    "Compare NEON and AVX2",
+    "void add(float* __restrict dst,\n         const float* __restrict lhs,\n         const float* __restrict rhs) {\n    for (int i = 0; i < 256; ++i)\n        dst[i] = lhs[i] + rhs[i];\n}"
+  ],
+  [
+    "Optimization passes",
+    "Inspect inlining and constant folding",
+    "static int mix(int n) {\n    int temp = n * 3;\n    return temp + 7;\n}\n\nint transform(int n) {\n    if (n == 0) return mix(4);\n    return mix(n) - 7;\n}"
+  ],
+  [
+    "Bit operations",
+    "Count set bits with C++20 std::popcount",
+    "#include <bit>\nint count_bits(unsigned long long value) {\n    return std::popcount(value);\n}"
+  ],
+  [
+    "Atomic operations",
+    "Compare memory ordering across CPUs",
+    "#include <atomic>\nint increment(std::atomic<int>& value) {\n    return value.fetch_add(1, std::memory_order_relaxed);\n}"
+  ]
+]

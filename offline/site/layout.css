@@ -1,0 +1,51 @@
+#loadSiteTemplate,
+#share-tooltip-target,
+#policiesDropdown,
+#otherDropdown,
+#ces,
+#ui-duplicate,
+#add-tree,
+.show-libs,
+.extract-compiler,
+.compiler-license,
+.execute-output,
+.add-executor,
+.clang-format,
+[data-bind="verboseDemangling"],
+[data-bind="filter-library-functions"] {
+    display: none !important;
+}
+#local-state {
+    font-size: 14px;
+    align-self: center;
+    margin: 0 16px;
+    font-weight: 500;
+}
+#local-state:before {
+    display: inline-block;
+    content: "";
+    border-radius: 50%;
+    background: #46ad33;
+    width: 9px;
+    height: 9px;
+    margin-right: 8px;
+}
+#local-state.busy:before {
+    background: #eaa427;
+}
+#about-local {
+    border: 1px solid #8887;
+    border-radius: 12px;
+    max-width: min(640px, 92vw);
+    background: var(--bs-body-bg, white);
+    color: var(--bs-body-color, black);
+    padding: 24px;
+    line-height: 1.65;
+}
+#about-local::backdrop {
+    background: #14253770;
+}
+#about-local pre {
+    white-space: pre-wrap;
+    font-size: 12px;
+}

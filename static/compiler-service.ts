@@ -258,6 +258,7 @@ export class CompilerService {
     }
 
     public async submit(request: Record<string, any>, progress?: RequestProgress) {
+        if (window.localCompile) return window.localCompile(request);
         request.allowStoreCodeDebug = this.allowStoreCodeDebug;
         const jsonRequest = JSON.stringify(request);
         if (options.doCache && !request.bypassCache) {
@@ -360,6 +361,7 @@ export class CompilerService {
     }
 
     public requestPopularArguments(compilerId: string, usedOptions: string) {
+        if (window.localAPI) return Promise.resolve({request: compilerId, result: []});
         return new Promise((resolve, reject) => {
             $.ajax({
                 type: 'POST',
@@ -384,6 +386,9 @@ export class CompilerService {
     }
 
     public async expandToFiles(source: string): Promise<SourceAndFiles> {
+        // The offline edition uses only its bundled virtual filesystem.
+        if (typeof window !== 'undefined' && window.localAPI) return {source, files: []};
+
         const includesOrEmbeds = new IncludeDownloads();
 
         const includeOrEmbedFind = /^\s*#\s*(include|embed)\s*["<](https?:\/\/[^">]+)[">]/;

@@ -232,23 +232,24 @@ function setupButtons(options: CompilerExplorerOptions, hub: Hub) {
         });
     });
 
-    $.get(window.location.origin + window.httpRoot + 'bits/icons.html')
-        .done(data => {
-            $('#ces .ces-icons').html(data);
-        })
-        .fail(err => {
-            // Filter out network-level failures that aren't actionable bugs
-            // readyState 0 with status 0 typically indicates network issues, ad blockers, or aborted requests
-            if (err.readyState === 0 && err.status === 0) {
-                console.debug('Icons request failed due to network/browser policy:', err.statusText);
-                return;
-            }
+    if (!window.localAPI)
+        $.get(window.location.origin + window.httpRoot + 'bits/icons.html')
+            .done(data => {
+                $('#ces .ces-icons').html(data);
+            })
+            .fail(err => {
+                // Filter out network-level failures that aren't actionable bugs
+                // readyState 0 with status 0 typically indicates network issues, ad blockers, or aborted requests
+                if (err.readyState === 0 && err.status === 0) {
+                    console.debug('Icons request failed due to network/browser policy:', err.statusText);
+                    return;
+                }
 
-            // Only capture server errors or other potentially actionable failures
-            if (err.status >= 400) {
-                SentryCapture(err, '$.get failed loading icons');
-            }
-        });
+                // Only capture server errors or other potentially actionable failures
+                if (err.status >= 400) {
+                    SentryCapture(err, '$.get failed loading icons');
+                }
+            });
 
     $('#ces').on('click', () => {
         $.get(window.location.origin + window.httpRoot + 'bits/sponsors.html')
@@ -390,7 +391,11 @@ function findConfig(
                 config = options.config;
             } else {
                 try {
-                    config = deserialiseState(window.location.hash.substring(1));
+                    config = deserialiseState(
+                        window.localAPI && location.hash.startsWith('#ce-local=')
+                            ? decodeURIComponent(location.hash.slice(10))
+                            : location.hash.slice(1),
+                    );
                 } catch {
                     // #3518 Alert the user that the url is invalid
                     const alertSystem = new Alert();
@@ -654,7 +659,14 @@ async function start() {
     const defaultConfig: GoldenLayoutConfig = {
         settings: {showPopoutIcon: false},
         content: [
-            createLayoutItem('row', [Components.getEditor(defaultLangId, 1), Components.getCompiler(1, defaultLangId)]),
+            createLayoutItem('row', [
+                Components.getEditor(defaultLangId, 1),
+                ...(window.localAPI
+                    ? ['arm', 'x64'].map(compiler =>
+                          Components.getCompilerWith(1, undefined, '-O2 -std=c++20', compiler, defaultLangId),
+                      )
+                    : [Components.getCompiler(1, defaultLangId)]),
+            ]),
         ],
     };
 
@@ -740,7 +752,10 @@ async function start() {
         .on('resize', sizeRoot)
         .on('beforeunload', () => {
             // Only preserve state in localStorage in non-embedded mode.
-            const shouldSave = !window.hasUIBeenReset && !hasUIBeenReset;
+            const shouldSave =
+                !(window.localAPI && location.hash.startsWith('#ce-local=')) &&
+                !window.hasUIBeenReset &&
+                !hasUIBeenReset;
             if (!options.embedded && !isMobileViewer() && shouldSave) {
                 if (layout.config.content && layout.config.content.length > 0)
                     sessionThenLocalStorage.set('gl', JSON.stringify(layout.toConfig()));

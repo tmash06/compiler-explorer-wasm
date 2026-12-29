@@ -30,6 +30,8 @@ import _ from 'underscore';
 import {unwrap} from '../shared/assert.js';
 import {StateTooLargeError, serialiseState} from '../shared/url-serialization.js';
 import * as BootstrapUtils from './bootstrap-utils.js';
+import {EDITOR_COMPONENT_NAME} from './components.interfaces.js';
+import * as Components from './components.js';
 import {sessionThenLocalStorage} from './local.js';
 import {options} from './options.js';
 import {SentryCapture} from './sentry.js';
@@ -132,6 +134,34 @@ export class SharingBase {
     }
 
     protected initCallbacks(): void {
+        if (window.localAPI) {
+            const current = () => SharingBase.filterComponentState(this.layout.toConfig());
+            const hash = (config: unknown) => '#ce-local=' + encodeURIComponent(serialiseState(config));
+            window.getLocalHash = () => hash(current());
+            window.getFirstSource = () => {
+                interface LayoutNode {
+                    componentName?: string;
+                    componentState?: {source?: string};
+                    content?: LayoutNode[];
+                }
+                const find = (node: LayoutNode): string | undefined =>
+                    node.componentName === EDITOR_COMPONENT_NAME
+                        ? node.componentState?.source
+                        : node.content?.map(find).find(value => typeof value === 'string');
+                return find(current()) ?? '';
+            };
+            window.templateHash = (source, panes) =>
+                hash({
+                    content: [
+                        Components.createLayoutItem('row', [
+                            Components.getEditorWith(1, source, {}, 'c++'),
+                            ...panes.map(([compiler, flags]) =>
+                                Components.getCompilerWith(1, undefined, flags + ' -std=c++20', compiler, 'c++'),
+                            ),
+                        ]),
+                    ],
+                });
+        }
         this.layout.on('stateChanged', this.onStateChanged.bind(this));
     }
 
@@ -152,6 +182,7 @@ export class SharingBase {
     }
 
     protected ensureUrlIsNotOutdated(config: any): void {
+        if (window.localAPI) return;
         // Never rewrite the URL in embedded mode: doing so strips the /e path and
         // state hash from the iframe's URL, and browsers that restore an iframe's
         // session-history URL when the parent page reloads (e.g. Firefox) then
@@ -244,6 +275,7 @@ export class Sharing extends SharingBase {
         });
 
         $(window).on('blur', async () => {
+            if (window.localAPI && location.hash.startsWith('#ce-local=')) return;
             sessionThenLocalStorage.set('gl', JSON.stringify(this.layout.toConfig()));
             if (this.settings.keepMultipleTabs) {
                 try {

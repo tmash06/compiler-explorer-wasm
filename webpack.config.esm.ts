@@ -48,7 +48,8 @@ log(`Limiting parallelism to ${parallelism}`);
 
 const manifestPath = path.resolve(__dirname, 'out', 'dist');
 const staticPath = path.resolve(__dirname, 'out', 'webpack', 'static');
-const hasGit = fs.existsSync(path.resolve(__dirname, '.git'));
+const offline = process.env.CE_OFFLINE === '1';
+const hasGit = !offline && fs.existsSync(path.resolve(__dirname, '.git'));
 
 const plugins: Webpack.WebpackPluginInstance[] = [
     new MiniCssExtractPlugin({
@@ -96,12 +97,14 @@ export default {
         filename: isDev ? '[name].js' : '[name].[contenthash].js',
         chunkFilename: isDev ? '[name].chunk.js' : '[name].[contenthash].js',
         path: staticPath,
+        ...(offline ? {publicPath: '', asyncChunks: false} : {}),
         allowOutside: [manifestPath],
     },
     cache: isCI
         ? false
         : {
               type: 'filesystem',
+              ...(offline ? {name: 'offline-production'} : {}),
               buildDependencies: {
                   config: [
                       import.meta.filename,
@@ -221,6 +224,7 @@ export default {
                 loader: path.resolve(__dirname, 'etc/webpack/parsed-pug-loader.js'),
                 options: {
                     useGit: hasGit,
+                    offline,
                 },
             },
             {
@@ -232,6 +236,8 @@ export default {
             },
             {
                 test: /\.js$/,
+                // Offline SBOM generation needs the installed package paths, not upstream build paths.
+                ...(offline ? {exclude: /node_modules/} : {}),
                 loader: 'source-map-loader',
             },
             {

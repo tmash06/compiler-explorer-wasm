@@ -157,6 +157,9 @@
     "ts-check:tests": "tsc -p ./tsconfig.tests.json --noEmit",
     "ts-check:frontend-tests": "tsc -p ./tsconfig.frontend.tests.json --noEmit",
     "ts-check:cypress": "tsc -p ./cypress/tsconfig.json --noEmit",
+    "build:offline": "cross-env CE_OFFLINE=1 npm run webpack && node offline/render.mjs",
+    "package:release": "node offline/release.mjs",
+    "test:offline": "cd offline && node test-logic.mjs && node test-tools.mjs && node examples-test.mjs",
     "webpack": "node --no-warnings=ExperimentalWarning --import=tsx ./node_modules/webpack-cli/bin/cli.js --config-node-env=production --config webpack.config.esm.ts"
   },
   "license": "BSD-2-Clause",

@@ -24,7 +24,7 @@ export default function (content) {
     const filePath = this.resourcePath;
     const filename = path.basename(filePath, '.pug');
     const options = this.getOptions();
-    if (!options.useGit) {
+    if (!options.useGit && !options.offline) {
         this.emitWarning(new Error(`Running without git: file contents for ${filePath} will be wrong`));
     }
     const execGit = options.useGit ? _execGit : () => 'no-git-available';

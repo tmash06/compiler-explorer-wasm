@@ -75,6 +75,7 @@ export class LoadSave {
     }
 
     private async fetchBuiltins(): Promise<SourceApiEntry[]> {
+        if (window.localAPI) return [];
         return new Promise(resolve => {
             $.getJSON(window.location.origin + this.base + 'source/builtin/list', resolve);
         });

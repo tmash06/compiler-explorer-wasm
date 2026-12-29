@@ -1,0 +1,8 @@
+Compiler Explorer (2a2ffce) https://github.com/compiler-explorer/compiler-explorer
+Instruction descriptions from lib/asm-docs/generated/asm-docs-{aarch64,amd64,llvm}.ts at 2a2ffce068b2a7bf47b29356b6a7f03993b7e801.
+Modified for offline compilation, local configuration and dual output.
+WasmBolt https://github.com/Anutosh21/WasmBolt (Clang resource headers only in data file)
+LLVM https://llvm.org/
+LLVM-MCA 23.1.6 (AArch64, X86), built locally using Emscripten 7.0.5. https://github.com/llvm/llvm-project/tree/llvmorg-23.1.6/llvm/tools/llvm-mca
+libc++ headers https://github.com/n3cr0n0w0/llvm-wasm/releases/tag/20261020-0038
+musl 1.2.5 https://musl.libc.org/
