@@ -2,7 +2,7 @@
 
 Compare the ARM64 and x86-64 assembly generated from the same C++ code, side by side. This experimental fork of [Compiler Explorer](https://github.com/compiler-explorer/compiler-explorer) runs Clang and LLVM-MCA in your browser using WebAssembly.
 
-**[Download Compiler-Explorer-Local.html](https://github.com/tmash06/compiler-explorer-wasm/releases/latest/download/Compiler-Explorer-Local.html)** · [Latest release](https://github.com/tmash06/compiler-explorer-wasm/releases/latest)
+**[Open in your browser](https://tmash06.github.io/compiler-explorer-wasm/)** · **[Download Compiler-Explorer-Local.html](https://github.com/tmash06/compiler-explorer-wasm/releases/latest/download/Compiler-Explorer-Local.html)** · [Latest release](https://github.com/tmash06/compiler-explorer-wasm/releases/latest)
 
 Open the downloaded file directly in Chrome. The single HTML file includes the compiler, headers, and analysis tools. Once downloaded, it works offline without a local server or a compiler installation.
 
